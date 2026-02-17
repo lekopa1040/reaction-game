@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reaction Game - Dominik</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #111;
+        color: white;
+    }
+
+    h1 {
+        margin-top: 30px;
+        font-size: 22px;
+        font-weight: normal;
+    }
+
+    #gameArea {
+        margin: 30px auto;
+        width: 200px;
+        height: 200px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 18px;
+        border-radius: 15px;
+        background-color: red;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    #result {
+        margin-top: 20px;
+        font-size: 18px;
+    }
+</style>
+</head>
+<body>
+
+<h1>Reaction Test</h1>
+<p>Klicke so schnell wie möglich wenn das Feld grün wird!</p>
+
+<div id="gameArea">Drücke Start</div>
+<button onclick="startGame()">Start</button>
+<p id="result"></p>
+
+<script>
+let startTime;
+let canClick = false;
+
+function startGame() {
+    document.getElementById("result").innerText = "";
+    const gameArea = document.getElementById("gameArea");
+
+    gameArea.style.backgroundColor = "red";
+    gameArea.innerText = "Warte...";
+    canClick = false;
+
+    const randomTime = Math.random() * 2000 + 2000;
+
+    setTimeout(() => {
+        gameArea.style.backgroundColor = "green";
+        gameArea.innerText = "JETZT!";
+        startTime = Date.now();
+        canClick = true;
+    }, randomTime);
+}
+
+document.getElementById("gameArea").onclick = function() {
+    if (!canClick) return;
+
+    const reactionTime = Date.now() - startTime;
+    document.getElementById("result").innerText =
+        "Deine Zeit: " + reactionTime + " ms";
+
+    canClick = false;
+};
+</script>
+
+</body>
+</html>
